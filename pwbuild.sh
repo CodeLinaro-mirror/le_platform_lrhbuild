@@ -164,6 +164,7 @@ SPECS="${RPM_ROOT}/SPECS"
 LOGS="${RPM_ROOT}/LOGS"
 BTYPE=""
 PROJ_CONF="${BUILD_ROOT}/$dep_data"
+PATCH_SCRIPTS="$(dirname $PROJ_CONF)"
 BOARD_CONF="${BUILD_ROOT}/$project_conf"
 MANIFEST="${BUILD_ROOT}/.repo/manifest.xml"
 
