@@ -100,13 +100,13 @@ while true; do
     case "$1" in
         -b|--build_root) BUILD_ROOT="$2"; shift;;
         -t|--target) TARGET="$2"; shift;;
+        -p|--project_conf) project_conf="$2"; shift;;
+        -x|--dep_data) dep_data="$2"; shift;;
 	-h|--help) usage; exit 0;;
         -k|--compile_kernel) kernel_flag=true;;
         -u|--compile_userspace) userspace_flag=true;;
         -s|--compile_simg) simg_flag=true;;
         -a|--all) all_flag=true;;
-        -p|--project_conf) project_conf="$2"; shift;;
-        -x|--dep_data) dep_data="$2"; shift;;
 	-d| --superclean) superclean=true;;
         -c| --clean) clean=true;;
         --) shift; break;;
@@ -171,6 +171,7 @@ MANIFEST="${BUILD_ROOT}/.repo/manifest.xml"
 echo "Enter sudo password"
 sudo pwd
 mkdir -p ${BUILD_ROOT}/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS,LOGS}
+trap "sudo rm -rf ${BUILD_ROOT}/rpmbuild ${BUILD_ROOT}/machine_root" INT QUIT EXIT
 
 export RPMBUILD_DIR="$BUILD_ROOT/rpmbuild"
 export GIT_SSH_COMMAND='ssh -o KexAlgorithms=+diffie-hellman-group1-sha1'
