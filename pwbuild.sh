@@ -85,7 +85,7 @@ if [[ $ret -ne 0 ]]; then
 fi
 }
 
-VALID_ARGS=$(getopt -o b:t:hkxpusadc --long build_root:,target:,help,compile_kernel,project_conf,dep_data,compile_userspace,compile_simg,all,superclean,clean -- "$@")
+VALID_ARGS=$(getopt -o b:t:p:x:hkusadc --long build_root:,target:,project_conf:,dep_data:,help,compile_kernel,compile_userspace,compile_simg,all,superclean,clean -- "$@")
 
 eval set -- "$VALID_ARGS"
 
